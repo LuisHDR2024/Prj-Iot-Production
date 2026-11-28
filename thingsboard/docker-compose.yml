@@ -12,7 +12,8 @@ services:
       TB_QUEUE_TYPE: in-memory
 
     ports:
-      - "127.0.0.1:8080:8080"   # web: túnel / Cloudflare Tunnel / proxy
+      - "0.0.0.0:8080:8080"   # web: abierto
+      #- "127.0.0.1:8080:8080"   # web: túnel / Cloudflare Tunnel / proxy
       - "1883:1883"             # MQTT
       - "8883:8883"           # MQTTS
       - "5683-5688:5683-5688/udp"  # CoAP / LwM2M
