@@ -1,0 +1,36 @@
+services:
+  thingsboard-ce:
+    image: thingsboard/tb-node:4.3.1.8
+    container_name: thingsboard
+    restart: unless-stopped
+
+    environment:
+      TB_SERVICE_ID: tb-ce-node
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/${TB_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${TB_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${TB_DB_PASSWORD}
+      TB_QUEUE_TYPE: in-memory
+
+    ports:
+      - "127.0.0.1:8080:8080"   # web: túnel / Cloudflare Tunnel / proxy
+      - "1883:1883"             # MQTT
+      - "8883:8883"           # MQTTS
+      - "5683-5688:5683-5688/udp"  # CoAP / LwM2M
+      # - "127.0.0.1:7070:7070" # Edge RPC (solo si usas Edge)
+
+    networks:
+      tb-backend:
+        aliases:
+          - thingsboard
+
+    stop_grace_period: 1m
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+networks:
+  tb-backend:
+    external: true
